@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Cookie Session Demo</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="layout">
+      <header class="intro">
+        <p class="eyebrow">A tiny authentication playground</p>
+        <h1>Cookie Session Demo</h1>
+        <p>Sign in and see how a browser cookie keeps your session.</p>
+      </header>
+
+      <section class="card" aria-labelledby="panelTitle">
+        <div id="authPanel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR ACCOUNT</p>
+              <h2 id="panelTitle">Welcome back</h2>
+            </div>
+            <span class="status-dot" aria-hidden="true"></span>
+          </div>
+
+          <form id="loginForm">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" autocomplete="email" required>
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+            <button type="submit">Log in</button>
+          </form>
+
+          <form id="registerForm" hidden>
+            <label for="registerName">Name</label>
+            <input id="registerName" name="name" autocomplete="name" minlength="2" maxlength="80" required>
+            <label for="registerEmail">Email</label>
+            <input id="registerEmail" name="email" type="email" autocomplete="email" required>
+            <label for="registerPassword">Password</label>
+            <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <button type="submit">Create account</button>
+          </form>
+
+          <p class="switch-copy">
+            <span id="switchPrompt">New here?</span>
+            <button id="switchMode" class="text-button" type="button">Create an account</button>
+          </p>
+        </div>
+
+        <div id="accountPanel" hidden>
+          <p class="eyebrow">SIGNED IN</p>
+          <h2>Hello, <span id="accountName"></span></h2>
+          <p class="muted" id="accountEmail"></p>
+          <div class="session-box">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="privateMessage">Your session is ready.</span>
+          </div>
+          <button id="logoutButton" class="secondary" type="button">Log out</button>
+        </div>
+
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer>Passwords are hashed; the session identifier stays in an HTTP-only cookie.</footer>
+    </main>
+  </body>
+</html>
